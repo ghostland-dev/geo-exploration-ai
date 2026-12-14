@@ -1,0 +1,38 @@
+# Dockerfile pour le frontend React
+FROM node:18-alpine
+
+# Variables d'environnement
+ENV NODE_ENV=production
+ENV REACT_APP_API_URL=http://localhost:8000
+
+# Créer le répertoire de travail
+WORKDIR /app
+
+# Copier les fichiers de dépendances
+COPY frontend/package*.json ./
+
+# Installer les dépendances
+RUN npm ci --only=production
+
+# Copier le code source
+COPY frontend/ .
+
+# Construire l'application
+RUN npm run build
+
+# Installer un serveur web simple
+RUN npm install -g serve
+
+# Exposer le port
+EXPOSE 3000
+
+# Créer un utilisateur non-root
+RUN addgroup -g 1001 -S nodejs
+RUN adduser -S nextjs -u 1001
+
+# Changer les permissions
+RUN chown -R nextjs:nodejs /app
+USER nextjs
+
+# Démarrer l'application
+CMD ["serve", "-s", "build", "-l", "3000"]
