@@ -157,7 +157,7 @@ def show_home_page():
     with col3:
         UIComponents.metric_card(
             "Drilling Optimization",
-            "IA",
+            "AI",
             "Lower costs",
             "drill"
         )

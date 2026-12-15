@@ -2,6 +2,7 @@
 
 An AI platform for **geological and mining exploration**. It combines **seismic, geophysical, satellite and text data**, builds a **predictive 3D model of the subsurface**, and picks the **best drilling sites** under a budget.
 
+[![Try it in your browser](https://img.shields.io/badge/▶%20Try%20it-GitHub%20Pages-2ea44f)](https://ghostland-dev.github.io/geo-exploration-ai/)
 [![Live demo](https://img.shields.io/badge/🤗%20Live%20demo-Hugging%20Face-yellow)](https://huggingface.co/spaces/__HF_USER__/geo-exploration-ai)
 [![Showcase](https://img.shields.io/badge/All%20projects-GitHub%20Pages-blue)](https://ghostland-dev.github.io/opencv-projects/)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)
@@ -10,6 +11,8 @@ An AI platform for **geological and mining exploration**. It combines **seismic,
 ---
 
 ## Try it
+
+**In your browser:** [ghostland-dev.github.io/geo-exploration-ai](https://ghostland-dev.github.io/geo-exploration-ai/) runs this Streamlit app with [stlite](https://github.com/whitphx/stlite) (Python compiled to WebAssembly). The first load takes 20–60 s.
 
 **Online:** the [live demo](https://huggingface.co/spaces/__HF_USER__/geo-exploration-ai) runs the Streamlit interface on **synthetic data**, so you can click through every step without uploading anything:
 
