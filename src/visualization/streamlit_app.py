@@ -20,6 +20,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
 # This UI demonstrates them on synthetic data, so it does not import them
 # (that keeps the demo free of the heavy torch / obspy / rasterio stack).
 from src.utils import Icons, UIComponents, create_sidebar_icon, create_status_icon, apply_custom_styles
+from src.utils import mission
 
 # Configuration de la page
 st.set_page_config(
@@ -72,6 +73,7 @@ def create_streamlit_app():
     
     # Appliquer les styles personnalisés
     apply_custom_styles()
+    st.markdown(mission.MISSION_CSS, unsafe_allow_html=True)
     
     # En-tête principal avec composant moderne
     UIComponents.page_header(
@@ -110,8 +112,10 @@ def create_streamlit_app():
     page = st.sidebar.selectbox(
         "Choose a section",
         page_names,
-        format_func=lambda x: page_labels[page_names.index(x)]
+        format_func=lambda x: page_labels[page_names.index(x)],
+        key="page",
     )
+    mission_box = st.sidebar.container()
     
     if page == "Home":
         show_home_page()
@@ -124,8 +128,23 @@ def create_streamlit_app():
     elif page == "Reports":
         show_reports_page()
 
+    # Drawn last so that a step finished during this run is already ticked.
+    mission.sidebar(mission_box)
+
 def show_home_page():
     """Affiche la page d'accueil"""
+
+    q1, q2 = st.columns([3, 1])
+    with q1:
+        st.markdown("""<div class="quest"><h4>🧭 Your mission: find where to drill on the Northern Ridge prospect</h4>
+        Work through the 8 steps in the sidebar: read the seismic survey, process geophysics and satellite data,
+        mine the field report, fuse everything, build the 3D model, plan the wells and present the report.
+        Every step earns XP and moves you up from <b>Intern</b> to <b>Chief geologist</b>. All data is synthetic, so just click.</div>""",
+                    unsafe_allow_html=True)
+    with q2:
+        st.write("")
+        st.button("🚀 Start the mission", type="primary", use_container_width=True,
+                  on_click=mission.go_to, args=("Multimodal Analysis",))
     
     # Vue d'ensemble avec composant moderne
     UIComponents.info_card(
@@ -325,7 +344,8 @@ def show_seismic_analysis():
             min_value=0.001, 
             max_value=0.01, 
             value=0.004, 
-            step=0.001
+            step=0.001,
+            format="%.3f",
         )
         
         # Bouton pour charger des données
@@ -334,12 +354,15 @@ def show_seismic_analysis():
             type=['sgy', 'segy'],
             help="SEG-Y format required"
         )
+        if st.button("🎲 Use the sample survey (NR-7 line 12)", use_container_width=True):
+            st.session_state["seismic_sample"] = True
+        has_data = uploaded_file is not None or st.session_state.get("seismic_sample")
         
-        if uploaded_file is not None:
-            st.success("✅ File uploaded")
+        if has_data:
+            st.success("✅ File uploaded" if uploaded_file is not None else "✅ Sample survey loaded")
             
             # Simuler l'analyse
-            if st.button("🔬 Analyze seismic data"):
+            if st.button("🔬 Analyze seismic data", type="primary"):
                 with st.spinner("Analyzing..."):
                     # Simulation de l'analyse
                     progress_bar = st.progress(0)
@@ -347,12 +370,13 @@ def show_seismic_analysis():
                         progress_bar.progress(i + 1)
                     
                     st.success("✅ Analysis complete")
+                mission.complete("seismic")
     
     with col2:
         st.markdown("#### Analysis results")
         
         # Graphiques simulés
-        if uploaded_file is not None:
+        if has_data:
             # Créer des données simulées
             t = np.linspace(0, 2, 1000)
             seismic_trace = np.sin(2*np.pi*10*t) * np.exp(-t) + 0.1*np.random.randn(1000)
@@ -400,8 +424,9 @@ def show_geophysical_analysis():
             ["Low-pass", "High-pass", "Band-pass", "None"]
         )
         
-        if st.button("🔬 Process geophysical data"):
+        if st.button("🔬 Process geophysical data", type="primary"):
             st.success("✅ Processing complete")
+            mission.complete("geophysics")
     
     with col2:
         st.markdown("#### Geophysical maps")
@@ -473,8 +498,9 @@ def show_satellite_analysis():
             default=["NDVI", "Iron Oxide"]
         )
         
-        if st.button("🛰️ Analyze satellite image"):
+        if st.button("🛰️ Analyze satellite image", type="primary"):
             st.success("✅ Analysis complete")
+            mission.complete("satellite")
     
     with col2:
         st.markdown("#### Analysis results")
@@ -537,10 +563,13 @@ def show_text_analysis():
         st.markdown("#### Documents")
         
         # Zone de texte pour saisie
+        st.button("📄 Load the sample field report", use_container_width=True,
+                  on_click=lambda: st.session_state.update(geo_text=mission.SAMPLE_REPORT))
         text_input = st.text_area(
             "Paste geological text",
             placeholder="Paste a geological report or description here...",
-            height=200
+            height=200,
+            key="geo_text",
         )
         
         # Ou upload de fichier
@@ -549,9 +578,10 @@ def show_text_analysis():
             type=['txt', 'pdf', 'docx']
         )
         
-        if st.button("📝 Analyze text"):
+        if st.button("📝 Analyze text", type="primary"):
             if text_input or uploaded_file:
                 st.success("✅ Analysis complete")
+                mission.complete("text")
             else:
                 st.warning("⚠️ Please paste some text or upload a file")
     
@@ -611,8 +641,9 @@ def show_multimodal_fusion():
             default=["Seismic", "Geophysics", "Satellite"]
         )
         
-        if st.button("🔄 Run fusion"):
+        if st.button("🔄 Run fusion", type="primary"):
             st.success("✅ Fusion complete")
+            mission.complete("fusion")
     
     with col2:
         st.markdown("#### Fusion results")
@@ -679,7 +710,7 @@ def show_3d_modeling_page():
             default=["Geological units", "Porosity", "Permeability"]
         )
         
-        if st.button("🏗️ Build 3D model"):
+        if st.button("🏗️ Build 3D model", type="primary"):
             with st.spinner("Modeling..."):
                 # Simulation de la modélisation
                 progress_bar = st.progress(0)
@@ -687,6 +718,7 @@ def show_3d_modeling_page():
                     progress_bar.progress(i + 1)
                 
                 st.success("✅ 3D model ready")
+            mission.complete("model3d")
     
     with col2:
         st.markdown("#### 3D view")
@@ -780,7 +812,7 @@ def show_drilling_optimization_page():
         base_cost = st.number_input("Base cost (€)", value=100000, step=10000)
         depth_factor = st.number_input("Depth factor (€/m)", value=100, step=10)
         
-        if st.button("⛏️ Optimize drilling"):
+        if st.button("⛏️ Optimize drilling", type="primary"):
             with st.spinner("Optimizing..."):
                 # Simulation de l'optimisation
                 progress_bar = st.progress(0)
@@ -788,6 +820,7 @@ def show_drilling_optimization_page():
                     progress_bar.progress(i + 1)
                 
                 st.success("✅ Optimization complete")
+            mission.complete("drilling")
     
     with col2:
         st.markdown("#### Optimization results")
@@ -858,6 +891,7 @@ def show_reports_page():
     """Affiche la page des rapports"""
     
     st.markdown("## 📊 Reports")
+    mission.complete("report")
     
     # Onglets pour différents types de rapports
     tab1, tab2, tab3, tab4 = st.tabs([

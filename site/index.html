@@ -7,7 +7,12 @@
 <meta name="description" content="Streamlit dashboard for geological exploration, running fully in the browser with stlite.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.3/build/stlite.css">
 <style>
+  :root { --ar-bg:#ffffff; --ar-panel:#ffffff; --ar-text:#262730; --ar-muted:#5f6b7a; --ar-line:#e6e8ee; --ar-hover:#f0f2f6; --ar-accent:#6d28d9; }
+  @media (prefers-color-scheme: dark) { :root { --ar-bg:#0e1117; --ar-panel:#161a23; --ar-text:#fafafa; --ar-muted:#a3a8b8; --ar-line:#2a2f3a; --ar-hover:#1d2230; } }
   html, body { margin:0; background:#fff; }
+  /* Keep the shared top bar visible above the Streamlit app. */
+  .ar-bar { position:fixed !important; left:0; right:0; top:0; height:52px; }
+  #root { position:fixed; top:52px; left:0; right:0; bottom:0; overflow:auto; }
   #loading { font-family:system-ui,-apple-system,"Segoe UI",sans-serif; color:#262730; max-width:560px; margin:15vh auto 0; padding:0 16px; text-align:center; line-height:1.5; }
   #loading p { color:#5f6b7a; }
   #loading a { color:#1f77b4; }
@@ -19,9 +24,12 @@
   <div id="loading">
     <h1>⛏️ Geo Exploration AI</h1>
     <p>Loading Python and Streamlit in your browser (stlite + Pyodide). The first visit downloads about 30 MB and takes 20–60 seconds; later visits are cached.</p>
+    <p>🧭 While it loads: your mission is to find where to drill on the Northern Ridge prospect. 8 steps, XP and ranks along the way.</p>
     <p>Source code: <a href="https://github.com/ghostland-dev/geo-exploration-ai">github.com/ghostland-dev/geo-exploration-ai</a></p>
   </div>
 </div>
+<script src="kit/arcade.js"></script>
+<script>Arcade.init({ project: "geo", title: "⛏️ Geo Exploration AI", accent: "#6d28d9" });</script>
 <script type="module">
 import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.3/build/stlite.js";
 
@@ -30,6 +38,7 @@ const files = [
   "src/__init__.py",
   "src/utils/__init__.py",
   "src/utils/icons.py",
+  "src/utils/mission.py",
   "src/utils/styles.py",
   "src/utils/ui_components.py",
   "src/visualization/__init__.py",

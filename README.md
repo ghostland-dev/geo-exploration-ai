@@ -14,6 +14,8 @@ An AI platform for **geological and mining exploration**. It combines **seismic,
 
 **In your browser:** [ghostland-dev.github.io/geo-exploration-ai](https://ghostland-dev.github.io/geo-exploration-ai/) runs this Streamlit app with [stlite](https://github.com/whitphx/stlite) (Python compiled to WebAssembly). The first load takes 20–60 s.
 
+🧭 **Exploration mission.** The app is a guided mission: find where to drill on the (fictional) Northern Ridge prospect in 8 steps. Read the seismic survey, process magnetic and gravity maps, scan satellite imagery, mine the field report, fuse the data, build the 3D model, plan the wells and present the report. Each step earns XP and moves you from *Intern* to *Chief geologist*; the sidebar checklist takes you to the next step. Sample data is one click away (**Use the sample survey**, **Load the sample field report**). On the GitHub Pages demo, XP and badges are shared with the other demos ([`src/utils/mission.py`](src/utils/mission.py)).
+
 **Online:** the [live demo](https://huggingface.co/spaces/__HF_USER__/geo-exploration-ai) runs the Streamlit interface on **synthetic data**, so you can click through every step without uploading anything:
 
 | Page | What you can do |
@@ -92,6 +94,8 @@ pytest tests/ -v
 ```
 app.py                     Streamlit entry point
 src/visualization/         Streamlit UI
+src/utils/mission.py       Exploration mission: steps, XP, ranks, badges
+site/                      GitHub Pages demo (stlite) + shared XP kit
 src/multimodal_analysis/   Seismic, geophysical, satellite, text, fusion
 src/modeling_3d/           3D subsurface model, drilling optimizer
 src/auth/, src/database/   Security and persistence
