@@ -3,7 +3,6 @@
 An AI platform for **geological and mining exploration**. It combines **seismic, geophysical, satellite and text data**, builds a **predictive 3D model of the subsurface**, and picks the **best drilling sites** under a budget.
 
 [![Try it in your browser](https://img.shields.io/badge/▶%20Try%20it-GitHub%20Pages-2ea44f)](https://ghostland-dev.github.io/geo-exploration-ai/)
-[![Live demo](https://img.shields.io/badge/🤗%20Live%20demo-Hugging%20Face-yellow)](https://huggingface.co/spaces/__HF_USER__/geo-exploration-ai)
 [![Showcase](https://img.shields.io/badge/All%20projects-GitHub%20Pages-blue)](https://ghostland-dev.github.io/opencv-projects/)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -16,7 +15,7 @@ An AI platform for **geological and mining exploration**. It combines **seismic,
 
 🧭 **Exploration mission.** The app is a guided mission: find where to drill on the (fictional) Northern Ridge prospect in 8 steps. Read the seismic survey, process magnetic and gravity maps, scan satellite imagery, mine the field report, fuse the data, build the 3D model, plan the wells and present the report. Each step earns XP and moves you from *Intern* to *Chief geologist*; the sidebar checklist takes you to the next step. Sample data is one click away (**Use the sample survey**, **Load the sample field report**). On the GitHub Pages demo, XP and badges are shared with the other demos ([`src/utils/mission.py`](src/utils/mission.py)).
 
-**Online:** the [live demo](https://huggingface.co/spaces/__HF_USER__/geo-exploration-ai) runs the Streamlit interface on **synthetic data**, so you can click through every step without uploading anything:
+Every page runs on **synthetic data**, so you can click through every step without uploading anything:
 
 | Page | What you can do |
 |---|---|
@@ -33,6 +32,9 @@ git clone https://github.com/ghostland-dev/geo-exploration-ai.git
 cd geo-exploration-ai
 pip install -r requirements-demo.txt
 streamlit run app.py              # http://localhost:8501
+
+# or in Docker
+docker build -f Dockerfile.demo -t geo-demo . && docker run -p 7860:7860 geo-demo
 ```
 
 **Full stack** (FastAPI + React + PostgreSQL + Redis + Nginx + Prometheus/Grafana):
@@ -105,12 +107,12 @@ docker-compose.yml         Full stack
 scripts/                   setup / deploy / backup / monitor
 notebooks/                 Example notebooks
 docs/fr/                   Original notes in French
-.huggingface/              Dockerfile + card for the live demo
+Dockerfile.demo            Light container: Streamlit demo only
 ```
 
 ## Deployment
 
-`.github/workflows/sync-to-hf.yml` pushes the demo to the Hugging Face Space on every commit to `main`. It needs a `HF_TOKEN` secret (a **write** token) and an `HF_SPACE` variable (for example `__HF_USER__/geo-exploration-ai`).
+`.github/workflows/pages.yml` publishes the stlite demo (`site/` + the Streamlit sources) to GitHub Pages on every push to `main`. `Dockerfile.demo` runs the same Streamlit app on any Docker host.
 
 ## Tech stack
 
