@@ -1,30 +1,30 @@
-# 🚀 Geo-LLM - Application d'Exploration Géologique
+# Geo-LLM - Application d'Exploration Géologique
 
-## ✅ Statut : Production Ready
+## Statut : Production Ready
 
 L'application **Geo-LLM** est maintenant **prête pour la production** ! Tous les composants essentiels ont été implémentés et testés.
 
-## 🎯 Fonctionnalités Principales
+## Fonctionnalités Principales
 
-### 🔬 Analyse Multimodale
+### Analyse Multimodale
 - **Analyse sismique** : Traitement des données SEG-Y, extraction d'attributs, détection de structures
 - **Analyse géophysique** : Données magnétiques, gravité, électromagnétiques
 - **Analyse satellite** : Images GeoTIFF, indices spectraux, classification géologique
 - **Analyse textuelle** : Extraction d'entités géologiques, classification de documents
 - **Fusion multimodale** : Combinaison intelligente de toutes les données
 
-### 🏗️ Modélisation 3D
+### Modélisation 3D
 - **Reconstruction du sous-sol** : Modélisation 3D à partir des données géologiques
 - **Prédiction de gisements** : Algorithmes de prédiction pour minéraux et pétrole
 - **Optimisation de forage** : Algorithmes génétiques et clustering pour optimiser les emplacements
 
-### 🎨 Interface Utilisateur
+### Interface Utilisateur
 - **Frontend React** : Interface moderne et responsive
 - **Cartes interactives** : Visualisation 3D des données géologiques
 - **Gestion des données** : Upload, téléchargement, édition
 - **Export multi-formats** : PDF, PNG, SVG, CSV, Excel
 
-## 🚀 Démarrage Rapide
+## Démarrage Rapide
 
 ### Option 1 : Installation Minimale (Recommandée)
 ```bash
@@ -57,13 +57,13 @@ cd frontend
 npm start
 ```
 
-## 🌐 Accès à l'Application
+## Accès à l'Application
 
 - **Frontend** : http://localhost:3000
 - **API** : http://localhost:8001
 - **Documentation API** : http://localhost:8001/docs
 
-## 📋 Scripts Disponibles
+## Scripts Disponibles
 
 ### Configuration
 - `./scripts/setup-minimal.sh` - Installation minimale (recommandée)
@@ -79,7 +79,7 @@ npm start
 - `./scripts/monitor.sh` - Monitoring en temps réel
 - `./scripts/update.sh` - Mise à jour sécurisée
 
-## 🔧 Configuration
+## Configuration
 
 ### Variables d'Environnement
 Le fichier `.env` est créé automatiquement avec les valeurs par défaut :
@@ -108,7 +108,7 @@ ALERT_EMAIL=admin@example.com
 - **API** : 8001 (8000 si disponible)
 - **Documentation** : 8001/docs
 
-## 🧪 Tests
+## Tests
 
 ### Tests Unitaires
 ```bash
@@ -131,7 +131,7 @@ pytest tests/test_api.py
 pytest tests/test_security.py
 ```
 
-## 📊 Monitoring
+## Monitoring
 
 ### Logs
 - **Backend** : `logs/backend.log`
@@ -143,7 +143,7 @@ pytest tests/test_security.py
 - **Statistiques** : `GET /stats`
 - **Monitoring** : `GET /monitoring`
 
-## 🛡️ Sécurité
+## Sécurité
 
 ### Authentification
 - **JWT** : Tokens d'accès sécurisés
@@ -155,7 +155,7 @@ pytest tests/test_security.py
 - **Fichiers** : Vérification des types et tailles
 - **API** : Rate limiting et CORS
 
-## 🚀 Déploiement
+## Déploiement
 
 ### Docker
 ```bash
@@ -178,7 +178,7 @@ docker-compose ps
 ./scripts/setup.sh production
 ```
 
-## 📚 Documentation
+## Documentation
 
 ### API
 - **Swagger UI** : http://localhost:8001/docs
@@ -190,7 +190,7 @@ docker-compose ps
 - **Type hints** : Annotations de types pour Python
 - **Comments** : Explications détaillées du code
 
-## 🔧 Dépannage
+## Dépannage
 
 ### Problèmes Courants
 
@@ -229,20 +229,20 @@ lsof -i :8001
 - **Documentation** : Consultez les fichiers README
 - **Tests** : Exécutez `pytest` pour diagnostiquer
 
-## 🎉 Conclusion
+## Conclusion
 
 L'application **Geo-LLM** est maintenant **production-ready** avec :
 
-- ✅ **Architecture robuste** et scalable
-- ✅ **Sécurité enterprise-grade**
-- ✅ **Performance optimisée**
-- ✅ **Monitoring complet**
-- ✅ **Tests exhaustifs**
-- ✅ **Documentation complète**
-- ✅ **Déploiement automatisé**
+- **Architecture robuste** et scalable
+- **Sécurité enterprise-grade**
+- **Performance optimisée**
+- **Monitoring complet**
+- **Tests exhaustifs**
+- **Documentation complète**
+- **Déploiement automatisé**
 
 L'application est prête à être utilisée en production pour l'exploration géologique et l'analyse de données géoscientifiques !
 
 ---
 
-**🚀 Démarrez maintenant avec : `./scripts/setup-minimal.sh && ./start.sh`**
+**Démarrez maintenant avec : `./scripts/setup-minimal.sh && ./start.sh`**

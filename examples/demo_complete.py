@@ -22,7 +22,7 @@ from src.modeling_3d import SubsurfaceModeler, DrillingOptimizer
 
 def create_demo_data():
     """Crée des données de démonstration"""
-    print("🔧 Création des données de démonstration...")
+    print("Création des données de démonstration...")
     
     # Données sismiques simulées
     n_traces = 20
@@ -67,7 +67,7 @@ def create_demo_data():
 
 def demo_seismic_analysis(seismic_data):
     """Démonstration de l'analyse sismique"""
-    print("\n📊 Analyse des données sismiques...")
+    print("\nAnalyse des données sismiques...")
     
     analyzer = SeismicAnalyzer(sample_rate=0.004)
     
@@ -83,15 +83,15 @@ def demo_seismic_analysis(seismic_data):
     # Rapport
     report = analyzer.generate_seismic_report(features)
     
-    print(f"  ✅ Attributs extraits: {len(attributes)}")
-    print(f"  ✅ Caractéristiques détectées: {sum(len(coords) for coords in features.values())}")
-    print(f"  ✅ Recommandations: {len(report['recommendations'])}")
+    print(f"  Attributs extraits: {len(attributes)}")
+    print(f"  Caractéristiques détectées: {sum(len(coords) for coords in features.values())}")
+    print(f"  Recommandations: {len(report['recommendations'])}")
     
     return attributes, features
 
 def demo_geophysical_analysis(magnetic_data, gravity_data):
     """Démonstration de l'analyse géophysique"""
-    print("\n🧲 Analyse des données géophysiques...")
+    print("\nAnalyse des données géophysiques...")
     
     analyzer = GeophysicalAnalyzer()
     
@@ -110,16 +110,16 @@ def demo_geophysical_analysis(magnetic_data, gravity_data):
     # Rapport
     report = analyzer.generate_geophysical_report(structures)
     
-    print(f"  ✅ Données magnétiques traitées: {len(magnetic_processed)} attributs")
-    print(f"  ✅ Données gravimétriques traitées: {len(gravity_processed)} attributs")
-    print(f"  ✅ Structures détectées: {sum(len(coords) for coords in structures.values())}")
-    print(f"  ✅ Recommandations: {len(report['recommendations'])}")
+    print(f"  Données magnétiques traitées: {len(magnetic_processed)} attributs")
+    print(f"  Données gravimétriques traitées: {len(gravity_processed)} attributs")
+    print(f"  Structures détectées: {sum(len(coords) for coords in structures.values())}")
+    print(f"  Recommandations: {len(report['recommendations'])}")
     
     return magnetic_processed, gravity_processed, structures
 
 def demo_satellite_analysis(satellite_data):
     """Démonstration de l'analyse satellitaire"""
-    print("\n🛰️ Analyse des images satellites...")
+    print("\nAnalyse des images satellites...")
     
     analyzer = SatelliteAnalyzer()
     
@@ -135,15 +135,15 @@ def demo_satellite_analysis(satellite_data):
     # Rapport
     report = analyzer.generate_satellite_report(features, indices)
     
-    print(f"  ✅ Indices spectraux calculés: {len(indices)}")
-    print(f"  ✅ Caractéristiques détectées: {sum(len(coords) for coords in features.values())}")
-    print(f"  ✅ Recommandations: {len(report['recommendations'])}")
+    print(f"  Indices spectraux calculés: {len(indices)}")
+    print(f"  Caractéristiques détectées: {sum(len(coords) for coords in features.values())}")
+    print(f"  Recommandations: {len(report['recommendations'])}")
     
     return indices, features
 
 def demo_text_analysis(text):
     """Démonstration de l'analyse textuelle"""
-    print("\n📝 Analyse textuelle...")
+    print("\nAnalyse textuelle...")
     
     analyzer = TextAnalyzer()
     
@@ -162,16 +162,16 @@ def demo_text_analysis(text):
     # Rapport
     report = analyzer.generate_text_report(text)
     
-    print(f"  ✅ Entités extraites: {sum(len(ents) for ents in entities.values())}")
-    print(f"  ✅ Concepts détectés: {len(concepts)}")
-    print(f"  ✅ Mesures extraites: {sum(len(meas) for meas in measurements.values())}")
-    print(f"  ✅ Recommandations: {len(report['recommendations'])}")
+    print(f"  Entités extraites: {sum(len(ents) for ents in entities.values())}")
+    print(f"  Concepts détectés: {len(concepts)}")
+    print(f"  Mesures extraites: {sum(len(meas) for meas in measurements.values())}")
+    print(f"  Recommandations: {len(report['recommendations'])}")
     
     return entities, concepts, measurements
 
 def demo_multimodal_fusion(seismic_attrs, geophysical_data, satellite_indices, text_concepts):
     """Démonstration de la fusion multimodale"""
-    print("\n🔄 Fusion multimodale...")
+    print("\nFusion multimodale...")
     
     fusion_system = MultimodalFusion(fusion_method="ensemble")
     
@@ -201,16 +201,16 @@ def demo_multimodal_fusion(seismic_attrs, geophysical_data, satellite_indices, t
     # Rapport
     report = fusion_system.generate_fusion_report(multimodal_features, predictions, anomalies)
     
-    print(f"  ✅ Caractéristiques multimodales: {multimodal_features.shape}")
-    print(f"  ✅ Anomalies détectées: {np.sum(anomalies)}")
-    print(f"  ✅ Prédictions générées: {len(predictions)}")
-    print(f"  ✅ Recommandations: {len(report['recommendations'])}")
+    print(f"  Caractéristiques multimodales: {multimodal_features.shape}")
+    print(f"  Anomalies détectées: {np.sum(anomalies)}")
+    print(f"  Prédictions générées: {len(predictions)}")
+    print(f"  Recommandations: {len(report['recommendations'])}")
     
     return multimodal_features, predictions, anomalies
 
 def demo_3d_modeling(seismic_data, geophysical_data):
     """Démonstration de la modélisation 3D"""
-    print("\n🏗️ Modélisation 3D du sous-sol...")
+    print("\nModélisation 3D du sous-sol...")
     
     modeler = SubsurfaceModeler(grid_resolution=(30, 30, 15))
     
@@ -251,16 +251,16 @@ def demo_3d_modeling(seismic_data, geophysical_data):
     # Rapport
     report = modeler.generate_model_report(model_3d)
     
-    print(f"  ✅ Grille 3D créée: {grid_coords.shape[0]} points")
-    print(f"  ✅ Modèle 3D créé: {len(model_3d)} propriétés")
-    print(f"  ✅ Potentiel minéral prédit: {len(mineral_potential)} types")
-    print(f"  ✅ Recommandations: {len(report['recommendations'])}")
+    print(f"  Grille 3D créée: {grid_coords.shape[0]} points")
+    print(f"  Modèle 3D créé: {len(model_3d)} propriétés")
+    print(f"  Potentiel minéral prédit: {len(mineral_potential)} types")
+    print(f"  Recommandations: {len(report['recommendations'])}")
     
     return model_3d, mineral_potential, grid_coords
 
 def demo_drilling_optimization(model_3d, grid_coords):
     """Démonstration de l'optimisation des forages"""
-    print("\n⛏️ Optimisation des zones de forage...")
+    print("\nOptimisation des zones de forage...")
     
     optimizer = DrillingOptimizer()
     optimizer.set_drilling_costs(base_cost=100000.0, depth_factor=100.0)
@@ -282,17 +282,17 @@ def demo_drilling_optimization(model_3d, grid_coords):
     # Rapport
     report = optimizer.generate_optimization_report(results)
     
-    print(f"  ✅ Puits optimisés: {len(results['optimal_locations'])}")
-    print(f"  ✅ Coût total: {results['total_cost']:,.0f} €")
-    print(f"  ✅ Score moyen: {results['average_score']:.3f}")
-    print(f"  ✅ Efficacité: {results['cost_efficiency']:.6f}")
-    print(f"  ✅ Recommandations: {len(report['recommendations'])}")
+    print(f"  Puits optimisés: {len(results['optimal_locations'])}")
+    print(f"  Coût total: {results['total_cost']:,.0f} €")
+    print(f"  Score moyen: {results['average_score']:.3f}")
+    print(f"  Efficacité: {results['cost_efficiency']:.6f}")
+    print(f"  Recommandations: {len(report['recommendations'])}")
     
     return results, risk_analysis
 
 def main():
     """Fonction principale de démonstration"""
-    print("🚀 Démonstration du Système d'Exploration Géologique et Minière IA")
+    print("Démonstration du Système d'Exploration Géologique et Minière IA")
     print("=" * 70)
     
     # Créer les données de démonstration
@@ -319,22 +319,22 @@ def main():
     
     # Résumé final
     print("\n" + "=" * 70)
-    print("📊 RÉSUMÉ DE LA DÉMONSTRATION")
+    print("RÉSUMÉ DE LA DÉMONSTRATION")
     print("=" * 70)
     
-    print(f"✅ Analyse sismique: {len(seismic_attrs)} attributs extraits")
-    print(f"✅ Analyse géophysique: {len(geophysical_data[0]) + len(geophysical_data[1])} attributs traités")
-    print(f"✅ Analyse satellitaire: {len(satellite_indices)} indices calculés")
-    print(f"✅ Analyse textuelle: {sum(len(ents) for ents in text_entities.values())} entités extraites")
-    print(f"✅ Fusion multimodale: {multimodal_features.shape[1]} caractéristiques fusionnées")
-    print(f"✅ Modélisation 3D: {len(model_3d)} propriétés modélisées")
-    print(f"✅ Optimisation forage: {len(drilling_results['optimal_locations'])} puits optimisés")
+    print(f"Analyse sismique: {len(seismic_attrs)} attributs extraits")
+    print(f"Analyse géophysique: {len(geophysical_data[0]) + len(geophysical_data[1])} attributs traités")
+    print(f"Analyse satellitaire: {len(satellite_indices)} indices calculés")
+    print(f"Analyse textuelle: {sum(len(ents) for ents in text_entities.values())} entités extraites")
+    print(f"Fusion multimodale: {multimodal_features.shape[1]} caractéristiques fusionnées")
+    print(f"Modélisation 3D: {len(model_3d)} propriétés modélisées")
+    print(f"Optimisation forage: {len(drilling_results['optimal_locations'])} puits optimisés")
     
-    print(f"\n💰 Économies estimées: {500000 - drilling_results['total_cost']:,.0f} €")
-    print(f"🎯 Score de confiance moyen: {drilling_results['average_score']:.1%}")
-    print(f"⚠️ Anomalies détectées: {np.sum(anomalies)}")
+    print(f"\nÉconomies estimées: {500000 - drilling_results['total_cost']:,.0f} €")
+    print(f"Score de confiance moyen: {drilling_results['average_score']:.1%}")
+    print(f"Anomalies détectées: {np.sum(anomalies)}")
     
-    print("\n🎉 Démonstration terminée avec succès!")
+    print("\nDémonstration terminée avec succès!")
     print("Le système d'exploration géologique IA est prêt à l'emploi.")
 
 if __name__ == "__main__":

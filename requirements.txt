@@ -40,7 +40,7 @@ pygimli>=1.3.0
 empymod>=2.0.0
 
 # Interface utilisateur et visualisation
-streamlit>=1.25.0
+streamlit>=1.40.0
 gradio>=3.35.0
 jupyter>=1.0.0
 ipywidgets>=8.0.0

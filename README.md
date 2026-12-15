@@ -1,11 +1,12 @@
-# ⛏️ Geo Exploration AI
+# Geo Exploration AI
 
 An AI platform for **geological and mining exploration**. It combines **seismic, geophysical, satellite and text data**, builds a **predictive 3D model of the subsurface**, and picks the **best drilling sites** under a budget.
 
-[![Try it in your browser](https://img.shields.io/badge/▶%20Try%20it-GitHub%20Pages-2ea44f)](https://ghostland-dev.github.io/geo-exploration-ai/)
+[![Try it in your browser](https://img.shields.io/badge/Live%20demo-GitHub%20Pages-2ea44f?logo=githubpages&logoColor=white)](https://ghostland-dev.github.io/geo-exploration-ai/)
 [![Showcase](https://img.shields.io/badge/All%20projects-GitHub%20Pages-blue)](https://ghostland-dev.github.io/opencv-projects/)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)
 ![License](https://img.shields.io/badge/license-MIT-green)
+[![Author](https://img.shields.io/badge/Author-Ismail%20Mouyahada-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ismail-mouyahada)
 
 ---
 
@@ -13,17 +14,17 @@ An AI platform for **geological and mining exploration**. It combines **seismic,
 
 **In your browser:** [ghostland-dev.github.io/geo-exploration-ai](https://ghostland-dev.github.io/geo-exploration-ai/) runs this Streamlit app with [stlite](https://github.com/whitphx/stlite) (Python compiled to WebAssembly). The first load takes 20–60 s.
 
-🧭 **Exploration mission.** The app is a guided mission: find where to drill on the (fictional) Northern Ridge prospect in 8 steps. Read the seismic survey, process magnetic and gravity maps, scan satellite imagery, mine the field report, fuse the data, build the 3D model, plan the wells and present the report. Each step earns XP and moves you from *Intern* to *Chief geologist*; the sidebar checklist takes you to the next step. Sample data is one click away (**Use the sample survey**, **Load the sample field report**). On the GitHub Pages demo, XP and badges are shared with the other demos ([`src/utils/mission.py`](src/utils/mission.py)).
+**Exploration mission.** The app is a guided mission: find where to drill on the (fictional) Northern Ridge prospect in 8 steps. Read the seismic survey, process magnetic and gravity maps, scan satellite imagery, mine the field report, fuse the data, build the 3D model, plan the wells and present the report. Each step earns XP and moves you from *Intern* to *Chief geologist*; the sidebar checklist takes you to the next step. Sample data is one click away (**Use the sample survey**, **Load the sample field report**). On the GitHub Pages demo, XP and badges are shared with the other demos ([`src/utils/mission.py`](src/utils/mission.py)).
 
 Every page runs on **synthetic data**, so you can click through every step without uploading anything:
 
 | Page | What you can do |
 |---|---|
-| 🏠 Home | Overview, key metrics, workflow diagram |
-| 📊 Multimodal Analysis | Seismic trace attributes, magnetic and gravity anomaly maps, NDVI / iron-oxide satellite indices, geological text analysis, multimodal fusion |
-| 🔬 3D Modeling | Build a 3D grid of geological units, slice it along X/Y/Z |
-| ⛏️ Drilling Optimization | Choose the number of wells, budget and method (genetic algorithm, K-means, random sampling) and see the optimal locations and costs |
-| 📋 Reports | Multimodal, 3D, drilling and global reports |
+| Home | Overview, key metrics, workflow diagram |
+| Multimodal Analysis | Seismic trace attributes, magnetic and gravity anomaly maps, NDVI / iron-oxide satellite indices, geological text analysis, multimodal fusion |
+| 3D Modeling | Build a 3D grid of geological units, slice it along X/Y/Z |
+| Drilling Optimization | Choose the number of wells, budget and method (genetic algorithm, K-means, random sampling) and see the optimal locations and costs |
+| Reports | Multimodal, 3D, drilling and global reports |
 
 **Locally, demo only (fast):**
 
@@ -124,4 +125,10 @@ Python · Streamlit · Plotly · FastAPI · PyTorch · Transformers / Sentence-T
 
 ---
 
-Made by **Ismail Mouyahada** · [GitHub](https://github.com/ghostland-dev)
+## Author
+
+**Ismail Mouyahada**, software engineer and DevOps engineer: CI/CD, Kubernetes, cloud platforms and open-source security tools. Open to DevOps, platform engineering and software roles.
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-ismail--mouyahada-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ismail-mouyahada)
+[![GitHub](https://img.shields.io/badge/GitHub-ghostland--dev-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ghostland-dev)
+[![Website](https://img.shields.io/badge/Website-ismail--mouyahada.com-111111?style=for-the-badge&logo=googlechrome&logoColor=white)](https://www.ismail-mouyahada.com)

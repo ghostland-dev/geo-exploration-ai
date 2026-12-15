@@ -11,18 +11,20 @@ import time
 import streamlit as st
 import streamlit.components.v1 as components
 
-# key, emoji, title, where to find it (page, tab hint), xp
+from .icons import Icons
+
+# key, Material icon, title, where to find it (page, tab hint), xp
 STEPS = [
-    ("seismic", "🌊", "Read a seismic survey", "Multimodal Analysis", "Seismic Data tab", 40),
-    ("geophysics", "🧲", "Process magnetic & gravity maps", "Multimodal Analysis", "Geophysical Data tab", 30),
-    ("satellite", "🛰️", "Scan satellite imagery", "Multimodal Analysis", "Satellite Images tab", 30),
-    ("text", "📝", "Mine a geological report", "Multimodal Analysis", "Text Analysis tab", 30),
-    ("fusion", "🔄", "Fuse all the data", "Multimodal Analysis", "Multimodal Fusion tab", 40),
-    ("model3d", "🧊", "Build the 3D subsurface model", "3D Modeling", "", 50),
-    ("drilling", "⛏️", "Plan the drilling campaign", "Drilling Optimization", "", 60),
-    ("report", "📋", "Present the final report", "Reports", "", 40),
+    ("seismic", ":material/earthquake:", "Read a seismic survey", "Multimodal Analysis", "Seismic Data tab", 40),
+    ("geophysics", ":material/sensors:", "Process magnetic & gravity maps", "Multimodal Analysis", "Geophysical Data tab", 30),
+    ("satellite", ":material/satellite_alt:", "Scan satellite imagery", "Multimodal Analysis", "Satellite Images tab", 30),
+    ("text", ":material/article:", "Mine a geological report", "Multimodal Analysis", "Text Analysis tab", 30),
+    ("fusion", ":material/merge:", "Fuse all the data", "Multimodal Analysis", "Multimodal Fusion tab", 40),
+    ("model3d", ":material/deployed_code:", "Build the 3D subsurface model", "3D Modeling", "", 50),
+    ("drilling", ":material/construction:", "Plan the drilling campaign", "Drilling Optimization", "", 60),
+    ("report", ":material/assignment:", "Present the final report", "Reports", "", 40),
 ]
-RANKS = [(0, "🎒 Intern geologist"), (90, "🪨 Field geologist"), (200, "🗺️ Senior geologist"), (320, "🎖️ Chief geologist")]
+RANKS = [(0, "Intern geologist"), (90, "Field geologist"), (200, "Senior geologist"), (320, "Chief geologist")]
 BADGE_FOR = {"model3d": "geo-3d", "drilling": "geo-drill"}
 
 SAMPLE_REPORT = """Field report — Northern Ridge prospect, block NR-7.
@@ -74,11 +76,11 @@ def complete(key):
         badges.append("geo-first")
     if key in BADGE_FOR:
         badges.append(BADGE_FOR[key])
-    st.toast(f"{step[1]} **+{step[5]} XP** · {step[2]}")
+    st.toast(f"**+{step[5]} XP** · {step[2]}", icon=step[1])
     if len(s["done"]) == len(STEPS):
         badges.append("geo-mission")
         st.balloons()
-        st.toast("🎖️ **Mission complete!** You are now Chief geologist.")
+        st.toast("**Mission complete!** You are now Chief geologist.", icon=":material/military_tech:")
     _bridge(step[5], step[2], badges)
 
 
@@ -95,7 +97,7 @@ def sidebar(box=None):
     name, nxt = rank(s["xp"])
     box.markdown(
         f"""<div class="mission-card">
-          <div class="mission-top"><span>🧭 Exploration mission</span><b>{done}/{total}</b></div>
+          <div class="mission-top"><span style="display:inline-flex;align-items:center;gap:8px">{Icons.html("compass", 18)}Exploration mission</span><b>{done}/{total}</b></div>
           <div class="mission-bar"><i style="width:{done / total * 100:.0f}%"></i></div>
           <div class="mission-rank">{name} · <b>{s["xp"]} XP</b>{f" · {nxt - s['xp']} XP to next rank" if nxt else ""}</div>
         </div>""",
@@ -104,14 +106,14 @@ def sidebar(box=None):
     next_step = next((x for x in STEPS if x[0] not in s["done"]), None)
     for key, emoji, title, page, hint, xp in STEPS:
         is_done = key in s["done"]
-        label = f"{'✅' if is_done else emoji} {title}"
+        label = f"{':material/check_circle:' if is_done else emoji} {title}"
         help_text = f"{page}{' → ' + hint if hint else ''} · +{xp} XP"
         box.button(label, key=f"m_{key}", help=help_text, on_click=go_to, args=(page,), use_container_width=True,
                           type="primary" if next_step and key == next_step[0] else "secondary")
     if next_step:
         box.caption(f"Next: **{next_step[2]}** in *{next_step[3]}{' → ' + next_step[4] if next_step[4] else ''}*.")
     else:
-        box.success("🎖️ Mission complete!")
+        box.success("Mission complete!", icon=":material/military_tech:")
 
 
 MISSION_CSS = """

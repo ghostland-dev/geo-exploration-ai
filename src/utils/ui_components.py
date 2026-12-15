@@ -102,8 +102,8 @@ class UIComponents:
             text-align: center;
             margin: 0.5rem;
         ">
-            <div style="font-size: 2rem; margin-bottom: 0.5rem;">
-                {Icons.display_icon(icon, "", 30)}
+            <div style="margin-bottom: 0.5rem; color: #4f46e5;">
+                {Icons.html(icon, 30)}
             </div>
             <h3 style="margin: 0; color: #2c3e50; font-size: 1.1rem;">{title}</h3>
             <p style="margin: 0.5rem 0; font-size: 2rem; font-weight: bold; color: #34495e;">{value}</p>
@@ -114,28 +114,28 @@ class UIComponents:
     @staticmethod
     def loading_spinner(text: str = "Loading..."):
         """Affiche un spinner de chargement"""
-        with st.spinner(f"{Icons.LOADING} {text}"):
+        with st.spinner(text):
             time.sleep(0.1)
     
     @staticmethod
     def success_message(message: str):
         """Affiche un message de succès"""
-        st.success(f"{Icons.SUCCESS} {message}")
+        st.success(message, icon=Icons.SUCCESS)
     
     @staticmethod
     def error_message(message: str):
         """Affiche un message d'erreur"""
-        st.error(f"{Icons.ERROR} {message}")
+        st.error(message, icon=Icons.ERROR)
     
     @staticmethod
     def warning_message(message: str):
         """Affiche un message d'avertissement"""
-        st.warning(f"{Icons.WARNING} {message}")
+        st.warning(message, icon=Icons.WARNING)
     
     @staticmethod
     def info_message(message: str):
         """Affiche un message d'information"""
-        st.info(f"{Icons.INFO} {message}")
+        st.info(message, icon=Icons.INFO)
     
     @staticmethod
     def create_tabs(tab_names: List[str], icons: List[str] = None) -> List[Any]:
@@ -143,7 +143,7 @@ class UIComponents:
         if icons is None:
             icons = ["info"] * len(tab_names)
         
-        tab_labels = [f"{Icons.display_icon(icons[i], name, 16)}" for i, name in enumerate(tab_names)]
+        tab_labels = [Icons.label(icons[i], name) for i, name in enumerate(tab_names)]
         return st.tabs(tab_labels)
     
     @staticmethod
@@ -175,8 +175,8 @@ class UIComponents:
             background: #f8f9fa;
             margin: 1rem 0;
         ">
-            <div style="font-size: 3rem; margin-bottom: 1rem;">
-                {Icons.display_icon(icon, "", 40)}
+            <div style="margin-bottom: 1rem; color: #3498db;">
+                {Icons.html(icon, 40)}
             </div>
             <h3 style="color: #2c3e50; margin: 0 0 0.5rem 0;">{title}</h3>
             <p style="color: #7f8c8d; margin: 0;">Supported types: {', '.join(file_types)}</p>
@@ -198,7 +198,7 @@ class UIComponents:
         style = button_styles.get(button_type, button_styles["primary"])
         
         return st.button(
-            f"{Icons.display_icon(icon, button_text, 16)}",
+            Icons.label(icon, button_text),
             key=key,
             help=f"Click to {button_text.lower()}"
         )
@@ -206,14 +206,14 @@ class UIComponents:
     @staticmethod
     def create_expander(title: str, icon: str = "expand", expanded: bool = False):
         """Crée un expander avec icône"""
-        return st.expander(f"{Icons.display_icon(icon, title, 16)}", expanded=expanded)
+        return st.expander(Icons.label(icon, title), expanded=expanded)
     
     @staticmethod
     def create_selectbox(label: str, options: List[str], icon: str = "select", 
                         help_text: str = None) -> str:
         """Crée une selectbox avec icône"""
         return st.selectbox(
-            f"{Icons.display_icon(icon, label, 16)}",
+            Icons.label(icon, label),
             options,
             help=help_text
         )
@@ -224,7 +224,7 @@ class UIComponents:
                      help_text: str = None) -> float:
         """Crée un slider avec icône"""
         return st.slider(
-            f"{Icons.display_icon(icon, label, 16)}",
+            Icons.label(icon, label),
             min_value=min_value,
             max_value=max_value,
             value=value,

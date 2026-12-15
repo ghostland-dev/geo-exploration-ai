@@ -25,7 +25,7 @@ from src.utils import mission
 # Configuration de la page
 st.set_page_config(
     page_title="AI Geological Exploration",
-    page_icon="🔬",
+    page_icon=":material/landscape:",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -106,13 +106,11 @@ def create_streamlit_app():
         ("Reports", "reports")
     ]
     
-    page_labels = [f"{Icons.display_icon(icon, name, 16)}" for name, icon in navigation_options]
     page_names = [name for name, icon in navigation_options]
     
     page = st.sidebar.selectbox(
         "Choose a section",
         page_names,
-        format_func=lambda x: page_labels[page_names.index(x)],
         key="page",
     )
     mission_box = st.sidebar.container()
@@ -136,14 +134,14 @@ def show_home_page():
 
     q1, q2 = st.columns([3, 1])
     with q1:
-        st.markdown("""<div class="quest"><h4>🧭 Your mission: find where to drill on the Northern Ridge prospect</h4>
+        st.markdown(f"""<div class="quest"><h4>{Icons.display_icon("compass", "Your mission: find where to drill on the Northern Ridge prospect", 18)}</h4>
         Work through the 8 steps in the sidebar: read the seismic survey, process geophysics and satellite data,
         mine the field report, fuse everything, build the 3D model, plan the wells and present the report.
         Every step earns XP and moves you up from <b>Intern</b> to <b>Chief geologist</b>. All data is synthetic, so just click.</div>""",
                     unsafe_allow_html=True)
     with q2:
         st.write("")
-        st.button("🚀 Start the mission", type="primary", use_container_width=True,
+        st.button(":material/rocket_launch: Start the mission", type="primary", use_container_width=True,
                   on_click=mission.go_to, args=("Multimodal Analysis",))
     
     # Vue d'ensemble avec composant moderne
@@ -190,7 +188,7 @@ def show_home_page():
         )
     
     # Description des fonctionnalités avec composants modernes
-    st.markdown("## 🚀 Main features")
+    st.markdown("## :material/rocket_launch: Main features")
     
     col1, col2 = st.columns(2)
     
@@ -233,7 +231,7 @@ def show_home_page():
     )
     
     # Diagramme de flux
-    st.markdown("## 🔄 Workflow")
+    st.markdown("## :material/account_tree: Workflow")
     
     # Créer un diagramme de flux avec Plotly
     fig = go.Figure()
@@ -354,22 +352,22 @@ def show_seismic_analysis():
             type=['sgy', 'segy'],
             help="SEG-Y format required"
         )
-        if st.button("🎲 Use the sample survey (NR-7 line 12)", use_container_width=True):
+        if st.button(":material/casino: Use the sample survey (NR-7 line 12)", use_container_width=True):
             st.session_state["seismic_sample"] = True
         has_data = uploaded_file is not None or st.session_state.get("seismic_sample")
         
         if has_data:
-            st.success("✅ File uploaded" if uploaded_file is not None else "✅ Sample survey loaded")
+            st.success("File uploaded" if uploaded_file is not None else "Sample survey loaded", icon=":material/check_circle:")
             
             # Simuler l'analyse
-            if st.button("🔬 Analyze seismic data", type="primary"):
+            if st.button(":material/science: Analyze seismic data", type="primary"):
                 with st.spinner("Analyzing..."):
                     # Simulation de l'analyse
                     progress_bar = st.progress(0)
                     for i in range(100):
                         progress_bar.progress(i + 1)
                     
-                    st.success("✅ Analysis complete")
+                    st.success("Analysis complete", icon=":material/check_circle:")
                 mission.complete("seismic")
     
     with col2:
@@ -404,7 +402,7 @@ def show_seismic_analysis():
 def show_geophysical_analysis():
     """Affiche l'analyse géophysique"""
     
-    st.markdown("### 🧲 Geophysical Data Analysis")
+    st.markdown("### :material/sensors: Geophysical Data Analysis")
     
     col1, col2 = st.columns([1, 2])
     
@@ -424,8 +422,8 @@ def show_geophysical_analysis():
             ["Low-pass", "High-pass", "Band-pass", "None"]
         )
         
-        if st.button("🔬 Process geophysical data", type="primary"):
-            st.success("✅ Processing complete")
+        if st.button(":material/science: Process geophysical data", type="primary"):
+            st.success("Processing complete", icon=":material/check_circle:")
             mission.complete("geophysics")
     
     with col2:
@@ -478,7 +476,7 @@ def show_geophysical_analysis():
 def show_satellite_analysis():
     """Affiche l'analyse satellitaire"""
     
-    st.markdown("### 🛰️ Satellite Image Analysis")
+    st.markdown("### :material/satellite_alt: Satellite Image Analysis")
     
     col1, col2 = st.columns([1, 2])
     
@@ -498,8 +496,8 @@ def show_satellite_analysis():
             default=["NDVI", "Iron Oxide"]
         )
         
-        if st.button("🛰️ Analyze satellite image", type="primary"):
-            st.success("✅ Analysis complete")
+        if st.button(":material/satellite_alt: Analyze satellite image", type="primary"):
+            st.success("Analysis complete", icon=":material/check_circle:")
             mission.complete("satellite")
     
     with col2:
@@ -555,7 +553,7 @@ def show_satellite_analysis():
 def show_text_analysis():
     """Affiche l'analyse textuelle"""
     
-    st.markdown("### 📝 Text Analysis of Geological Reports")
+    st.markdown("### :material/article: Text Analysis of Geological Reports")
     
     col1, col2 = st.columns([1, 2])
     
@@ -563,7 +561,7 @@ def show_text_analysis():
         st.markdown("#### Documents")
         
         # Zone de texte pour saisie
-        st.button("📄 Load the sample field report", use_container_width=True,
+        st.button(":material/description: Load the sample field report", use_container_width=True,
                   on_click=lambda: st.session_state.update(geo_text=mission.SAMPLE_REPORT))
         text_input = st.text_area(
             "Paste geological text",
@@ -578,12 +576,12 @@ def show_text_analysis():
             type=['txt', 'pdf', 'docx']
         )
         
-        if st.button("📝 Analyze text", type="primary"):
+        if st.button(":material/article: Analyze text", type="primary"):
             if text_input or uploaded_file:
-                st.success("✅ Analysis complete")
+                st.success("Analysis complete", icon=":material/check_circle:")
                 mission.complete("text")
             else:
-                st.warning("⚠️ Please paste some text or upload a file")
+                st.warning("Please paste some text or upload a file", icon=":material/warning:")
     
     with col2:
         st.markdown("#### Analysis results")
@@ -623,7 +621,7 @@ def show_text_analysis():
 def show_multimodal_fusion():
     """Affiche la fusion multimodale"""
     
-    st.markdown("### 🔄 Multimodal Data Fusion")
+    st.markdown("### :material/merge: Multimodal Data Fusion")
     
     col1, col2 = st.columns([1, 2])
     
@@ -641,8 +639,8 @@ def show_multimodal_fusion():
             default=["Seismic", "Geophysics", "Satellite"]
         )
         
-        if st.button("🔄 Run fusion", type="primary"):
-            st.success("✅ Fusion complete")
+        if st.button(":material/merge: Run fusion", type="primary"):
+            st.success("Fusion complete", icon=":material/check_circle:")
             mission.complete("fusion")
     
     with col2:
@@ -678,7 +676,7 @@ def show_multimodal_fusion():
 def show_3d_modeling_page():
     """Affiche la page de modélisation 3D"""
     
-    st.markdown("## 🏗️ Predictive 3D Subsurface Modeling")
+    st.markdown("## :material/deployed_code: Predictive 3D Subsurface Modeling")
     
     col1, col2 = st.columns([1, 2])
     
@@ -710,14 +708,14 @@ def show_3d_modeling_page():
             default=["Geological units", "Porosity", "Permeability"]
         )
         
-        if st.button("🏗️ Build 3D model", type="primary"):
+        if st.button(":material/deployed_code: Build 3D model", type="primary"):
             with st.spinner("Modeling..."):
                 # Simulation de la modélisation
                 progress_bar = st.progress(0)
                 for i in range(100):
                     progress_bar.progress(i + 1)
                 
-                st.success("✅ 3D model ready")
+                st.success("3D model ready", icon=":material/check_circle:")
             mission.complete("model3d")
     
     with col2:
@@ -776,7 +774,7 @@ def show_3d_modeling_page():
 def show_drilling_optimization_page():
     """Affiche la page d'optimisation des forages"""
     
-    st.markdown("## ⛏️ Drilling Site Optimization")
+    st.markdown("## :material/construction: Drilling Site Optimization")
     
     col1, col2 = st.columns([1, 2])
     
@@ -812,14 +810,14 @@ def show_drilling_optimization_page():
         base_cost = st.number_input("Base cost (€)", value=100000, step=10000)
         depth_factor = st.number_input("Depth factor (€/m)", value=100, step=10)
         
-        if st.button("⛏️ Optimize drilling", type="primary"):
+        if st.button(":material/construction: Optimize drilling", type="primary"):
             with st.spinner("Optimizing..."):
                 # Simulation de l'optimisation
                 progress_bar = st.progress(0)
                 for i in range(100):
                     progress_bar.progress(i + 1)
                 
-                st.success("✅ Optimization complete")
+                st.success("Optimization complete", icon=":material/check_circle:")
             mission.complete("drilling")
     
     with col2:
@@ -890,15 +888,15 @@ def show_drilling_optimization_page():
 def show_reports_page():
     """Affiche la page des rapports"""
     
-    st.markdown("## 📊 Reports")
+    st.markdown("## :material/bar_chart: Reports")
     mission.complete("report")
     
     # Onglets pour différents types de rapports
     tab1, tab2, tab3, tab4 = st.tabs([
-        "📈 Multimodal report", 
-        "🏗️ 3D report", 
-        "⛏️ Drilling report",
-        "📋 Global report"
+        ":material/analytics: Multimodal report", 
+        ":material/deployed_code: 3D report", 
+        ":material/construction: Drilling report",
+        ":material/assignment: Global report"
     ])
     
     with tab1:
@@ -916,7 +914,7 @@ def show_reports_page():
 def show_multimodal_report():
     """Affiche le rapport d'analyse multimodale"""
     
-    st.markdown("### 📈 Multimodal Analysis Report")
+    st.markdown("### :material/analytics: Multimodal Analysis Report")
     
     # Métriques de synthèse
     col1, col2, col3, col4 = st.columns(4)
@@ -962,7 +960,7 @@ def show_multimodal_report():
 def show_3d_report():
     """Affiche le rapport de modélisation 3D"""
     
-    st.markdown("### 🏗️ 3D Modeling Report")
+    st.markdown("### :material/deployed_code: 3D Modeling Report")
     
     # Statistiques du modèle
     col1, col2, col3 = st.columns(3)
@@ -996,7 +994,7 @@ def show_3d_report():
 def show_drilling_report():
     """Affiche le rapport d'optimisation des forages"""
     
-    st.markdown("### ⛏️ Drilling Optimization Report")
+    st.markdown("### :material/construction: Drilling Optimization Report")
     
     # Métriques d'optimisation
     col1, col2, col3, col4 = st.columns(4)
@@ -1033,7 +1031,7 @@ def show_drilling_report():
 def show_global_report():
     """Affiche le rapport global"""
     
-    st.markdown("### 📋 Global Exploration Report")
+    st.markdown("### :material/assignment: Global Exploration Report")
     
     # Résumé exécutif
     st.markdown("#### Executive summary")
@@ -1048,10 +1046,10 @@ def show_global_report():
     st.markdown("#### Recommendations")
     
     recommendations = [
-        "✅ Drill the 5 selected wells",
-        "⚠️ Monitor well #4 closely (high risk)",
-        "📊 Collect more data in the north-east area",
-        "🔄 Re-evaluate in 6 months with new data"
+        ":material/check_circle: Drill the 5 selected wells",
+        ":material/warning: Monitor well #4 closely (high risk)",
+        ":material/bar_chart: Collect more data in the north-east area",
+        ":material/sync: Re-evaluate in 6 months with new data"
     ]
     
     for rec in recommendations:

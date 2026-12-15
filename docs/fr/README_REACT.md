@@ -1,10 +1,10 @@
-# 🌍 Application React d'Exploration Géologique et Minière
+# Application React d'Exploration Géologique et Minière
 
 ## Vue d'ensemble
 
 Cette application React moderne remplace l'interface Streamlit par une expérience utilisateur plus riche et interactive. Elle utilise FastAPI comme backend et React avec Material-UI pour le frontend.
 
-## 🚀 Fonctionnalités
+## Fonctionnalités
 
 ### Frontend React
 - **Interface moderne** : Material-UI avec thème personnalisé
@@ -22,7 +22,7 @@ Cette application React moderne remplace l'interface Streamlit par une expérien
 - **CORS configuré** : Communication frontend/backend
 - **Intégration IA** : Utilise les modules Python existants
 
-## 📁 Structure du Projet
+## Structure du Projet
 
 ```
 geo-llm/
@@ -48,7 +48,7 @@ geo-llm/
 └── package.json           # Configuration npm racine
 ```
 
-## 🛠️ Installation et Démarrage
+## Installation et Démarrage
 
 ### Prérequis
 - Python 3.8+
@@ -85,13 +85,13 @@ npm install
 npm start
 ```
 
-## 🌐 Accès à l'Application
+## Accès à l'Application
 
 - **Frontend React** : http://localhost:3000
 - **Backend API** : http://localhost:8000
 - **Documentation API** : http://localhost:8000/docs
 
-## 🎨 Fonctionnalités de l'Interface
+## Fonctionnalités de l'Interface
 
 ### Page d'Accueil
 - Métriques en temps réel
@@ -122,7 +122,7 @@ npm start
 - Graphiques interactifs
 - Données de synthèse
 
-## 🔧 Technologies Utilisées
+## Technologies Utilisées
 
 ### Frontend
 - **React 18** : Framework JavaScript
@@ -142,7 +142,7 @@ npm start
 - **Axios** : Requêtes HTTP
 - **Concurrently** : Gestion des processus
 
-## 📊 API Endpoints
+## API Endpoints
 
 ### Analyse Multimodale
 - `POST /api/seismic/analyze` - Analyse sismique
@@ -164,7 +164,7 @@ npm start
 - `GET /api/reports/3d` - Rapport 3D
 - `GET /api/reports/drilling` - Rapport forage
 
-## 🎯 Avantages par rapport à Streamlit
+## Avantages par rapport à Streamlit
 
 ### Expérience Utilisateur
 - **Interface moderne** : Design Material-UI professionnel
@@ -189,7 +189,7 @@ npm start
 - **Docker** : Containerisation facile
 - **CI/CD** : Intégration continue
 
-## 🔄 Migration depuis Streamlit
+## Migration depuis Streamlit
 
 ### Données
 - Tous les modules Python existants sont réutilisés
@@ -206,7 +206,7 @@ npm start
 - Nouvelles fonctionnalités ajoutées
 - Performance améliorée
 
-## 🚀 Déploiement
+## Déploiement
 
 ### Développement
 ```bash
@@ -245,7 +245,7 @@ EXPOSE 8000
 CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
 
-## 🤝 Contribution
+## Contribution
 
 1. Fork le repository
 2. Créer une branche feature
@@ -253,17 +253,17 @@ CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000"]
 4. Tester avec `npm test`
 5. Soumettre une pull request
 
-## 📝 Changelog
+## Changelog
 
 ### Version 1.0.0 - Migration React
-- ✅ Interface React complète
-- ✅ Backend FastAPI
-- ✅ Visualisation 3D Three.js
-- ✅ Composants Material-UI
-- ✅ API RESTful
-- ✅ Documentation complète
+- Interface React complète
+- Backend FastAPI
+- Visualisation 3D Three.js
+- Composants Material-UI
+- API RESTful
+- Documentation complète
 
-## 📞 Support
+## Support
 
 Pour toute question ou problème :
 - Créer une issue sur GitHub
@@ -272,4 +272,4 @@ Pour toute question ou problème :
 
 ---
 
-**Application d'Exploration Géologique et Minière** - Powered by React & FastAPI 🚀
+**Application d'Exploration Géologique et Minière** - Powered by React & FastAPI 

@@ -21,7 +21,7 @@ def main():
     # Configuration de la page
     st.set_page_config(
         page_title="Démonstration UI - Exploration Géologique",
-        page_icon="🔬",
+        page_icon=":material/landscape:",
         layout="wide"
     )
     
@@ -36,7 +36,7 @@ def main():
     )
     
     # Section des icônes
-    st.markdown("## 🎨 Nouveaux Composants d'Interface")
+    st.markdown("## Nouveaux Composants d'Interface")
     
     col1, col2 = st.columns(2)
     
@@ -93,7 +93,7 @@ def main():
         st.write(f"Valeur sélectionnée : {value}")
     
     # Section des métriques
-    st.markdown("## 📊 Cartes de Métriques Améliorées")
+    st.markdown("## Cartes de Métriques Améliorées")
     
     col1, col2, col3, col4 = st.columns(4)
     
@@ -130,7 +130,7 @@ def main():
         )
     
     # Section des barres de progression
-    st.markdown("## 📈 Barres de Progression Améliorées")
+    st.markdown("## Barres de Progression Améliorées")
     
     UIComponents.progress_bar_with_text(75, "Traitement des données sismiques", "blue")
     UIComponents.progress_bar_with_text(45, "Analyse géophysique", "green")
@@ -138,7 +138,7 @@ def main():
     UIComponents.progress_bar_with_text(60, "Optimisation des forages", "purple")
     
     # Section des messages de statut
-    st.markdown("## 💬 Messages de Statut Améliorés")
+    st.markdown("## Messages de Statut Améliorés")
     
     col1, col2 = st.columns(2)
     
@@ -152,7 +152,7 @@ def main():
         UIComponents.loading_spinner("Chargement des données...")
     
     # Section des onglets
-    st.markdown("## 📑 Onglets avec Icônes")
+    st.markdown("## Onglets avec Icônes")
     
     tab_names = ["Données", "Analyse", "Résultats", "Rapports"]
     tab_icons = ["data", "analysis", "results", "reports"]
@@ -192,7 +192,7 @@ def main():
         )
     
     # Section des zones de téléchargement
-    st.markdown("## 📁 Zones de Téléchargement Améliorées")
+    st.markdown("## Zones de Téléchargement Améliorées")
     
     UIComponents.data_upload_area(
         "Télécharger des données sismiques",

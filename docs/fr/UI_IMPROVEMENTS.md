@@ -1,10 +1,10 @@
-# 🎨 Améliorations de l'Interface Utilisateur
+# Améliorations de l'Interface Utilisateur
 
 ## Vue d'ensemble
 
 Le système d'exploration géologique et minière a été considérablement amélioré avec une interface utilisateur moderne et intuitive, remplaçant les emojis par des icônes cohérentes et ajoutant de nouveaux composants UI.
 
-## 🚀 Nouvelles Fonctionnalités
+## Nouvelles Fonctionnalités
 
 ### 1. Système d'Icônes Moderne
 
@@ -13,15 +13,15 @@ Le système d'exploration géologique et minière a été considérablement amé
 - **Cohérence visuelle** : Design uniforme à travers toute l'application
 
 #### Icônes disponibles :
-- 🏠 **Accueil** : Navigation principale
-- 📊 **Analyse** : Traitement des données
-- 🔬 **Modélisation** : Reconstruction 3D
-- ⛏️ **Forage** : Optimisation des forages
-- 📋 **Rapports** : Génération de rapports
-- ✅ **Succès** : Messages de confirmation
-- ❌ **Erreur** : Messages d'erreur
-- ⚠️ **Avertissement** : Messages d'alerte
-- ℹ️ **Information** : Messages informatifs
+- **Accueil** : Navigation principale
+- **Analyse** : Traitement des données
+- **Modélisation** : Reconstruction 3D
+- **Forage** : Optimisation des forages
+- **Rapports** : Génération de rapports
+- **Succès** : Messages de confirmation
+- **Erreur** : Messages d'erreur
+- **Avertissement** : Messages d'alerte
+- ℹ **Information** : Messages informatifs
 
 ### 2. Composants UI Avancés
 
@@ -81,7 +81,7 @@ Le système d'exploration géologique et minière a été considérablement amé
 - Support des types de fichiers
 - Feedback visuel
 
-## 📁 Structure des Fichiers
+## Structure des Fichiers
 
 ```
 src/utils/
@@ -91,7 +91,7 @@ src/utils/
 └── styles.py               # Styles CSS personnalisés
 ```
 
-## 🎯 Utilisation
+## Utilisation
 
 ### Import des Composants
 
@@ -143,7 +143,7 @@ UIComponents.progress_bar_with_text(
 )
 ```
 
-## 🚀 Démonstration
+## Démonstration
 
 Pour voir les améliorations en action :
 
@@ -155,7 +155,7 @@ python run_app.py
 streamlit run examples/demo_ui_improvements.py
 ```
 
-## 📊 Avantages
+## Avantages
 
 ### Expérience Utilisateur
 - **Interface plus professionnelle** : Design moderne et cohérent
@@ -174,7 +174,7 @@ streamlit run examples/demo_ui_improvements.py
 - **Animations fluides** : Transitions CSS performantes
 - **Compatibilité** : Support des navigateurs modernes
 
-## 🔧 Personnalisation
+## Personnalisation
 
 ### Ajout d'Icônes
 
@@ -182,12 +182,12 @@ streamlit run examples/demo_ui_improvements.py
 # Dans src/utils/icons.py
 class Icons:
     # Ajouter votre icône
-    CUSTOM_ICON = "🎯"
+    CUSTOM_ICON = ""
     
     # Mettre à jour le dictionnaire de fallback
     _fallback_icons = {
         # ... icônes existantes
-        'custom': '🎯'
+        'custom': ''
     }
 ```
 
@@ -218,7 +218,7 @@ def get_custom_css():
     """
 ```
 
-## 📈 Prochaines Améliorations
+## Prochaines Améliorations
 
 - [ ] Thème sombre/clair
 - [ ] Animations avancées
@@ -229,7 +229,7 @@ def get_custom_css():
 - [ ] Notifications push
 - [ ] Mode hors ligne
 
-## 🤝 Contribution
+## Contribution
 
 Pour contribuer aux améliorations UI :
 
@@ -239,14 +239,14 @@ Pour contribuer aux améliorations UI :
 4. Tester avec `python test_installation.py`
 5. Soumettre une pull request
 
-## 📝 Changelog
+## Changelog
 
 ### Version 1.1.0 - Améliorations UI
-- ✅ Remplacement des emojis par des icônes cohérentes
-- ✅ Nouveaux composants UI modernes
-- ✅ Styles CSS personnalisés
-- ✅ Navigation améliorée
-- ✅ Messages de statut contextuels
-- ✅ Zones de téléchargement améliorées
-- ✅ Design responsive
-- ✅ Documentation complète
+- Remplacement des emojis par des icônes cohérentes
+- Nouveaux composants UI modernes
+- Styles CSS personnalisés
+- Navigation améliorée
+- Messages de statut contextuels
+- Zones de téléchargement améliorées
+- Design responsive
+- Documentation complète

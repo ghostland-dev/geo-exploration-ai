@@ -13,14 +13,14 @@ from pathlib import Path
 
 def main():
     """Démonstration de l'application React"""
-    print("🌍 Démonstration de l'Application React d'Exploration Géologique")
+    print("Démonstration de l'Application React d'Exploration Géologique")
     print("=" * 70)
     
     # Vérifier que l'application React est construite
     frontend_build = Path(__file__).parent / "frontend" / "build"
     if not frontend_build.exists():
-        print("❌ L'application React n'est pas construite.")
-        print("🔨 Construction de l'application...")
+        print("L'application React n'est pas construite.")
+        print("Construction de l'application...")
         
         try:
             result = subprocess.run(
@@ -30,15 +30,15 @@ def main():
                 text=True
             )
             if result.returncode != 0:
-                print(f"❌ Erreur lors de la construction: {result.stderr}")
+                print(f"Erreur lors de la construction: {result.stderr}")
                 return
-            print("✅ Application React construite avec succès")
+            print("Application React construite avec succès")
         except Exception as e:
-            print(f"❌ Erreur: {e}")
+            print(f"Erreur: {e}")
             return
     
     # Démarrer le serveur de développement React
-    print("🚀 Démarrage du serveur de développement React...")
+    print("Démarrage du serveur de développement React...")
     
     try:
         # Démarrer React en arrière-plan
@@ -50,7 +50,7 @@ def main():
         )
         
         # Attendre que React démarre
-        print("⏳ Attente du démarrage de React...")
+        print("Attente du démarrage de React...")
         time.sleep(10)
         
         # Vérifier que React fonctionne
@@ -58,33 +58,33 @@ def main():
             import requests
             response = requests.get('http://localhost:3000', timeout=5)
             if response.status_code == 200:
-                print("✅ Application React démarrée avec succès!")
-                print("📱 URL: http://localhost:3000")
+                print("Application React démarrée avec succès!")
+                print("URL: http://localhost:3000")
             else:
-                print("⚠️  Application React en cours de démarrage...")
+                print(" Application React en cours de démarrage...")
         except ImportError:
-            print("⚠️  Module requests non disponible, vérification manuelle nécessaire")
+            print(" Module requests non disponible, vérification manuelle nécessaire")
         except Exception:
-            print("⚠️  Vérification de l'état de l'application...")
+            print(" Vérification de l'état de l'application...")
         
-        print("\n🎉 Application React d'Exploration Géologique")
+        print("\nApplication React d'Exploration Géologique")
         print("=" * 50)
-        print("📱 Frontend React: http://localhost:3000")
-        print("🔧 Backend API: http://localhost:8001")
-        print("📚 Documentation API: http://localhost:8001/docs")
-        print("\n✨ Fonctionnalités disponibles:")
-        print("  🏠 Page d'accueil avec métriques")
-        print("  📊 Analyse multimodale interactive")
-        print("  🔬 Modélisation 3D prédictive")
-        print("  ⛏️  Optimisation des forages")
-        print("  📋 Rapports et analyses")
-        print("\n🎯 Avantages de React vs Streamlit:")
+        print("Frontend React: http://localhost:3000")
+        print("Backend API: http://localhost:8001")
+        print("Documentation API: http://localhost:8001/docs")
+        print("\nFonctionnalités disponibles:")
+        print("  Page d'accueil avec métriques")
+        print("  Analyse multimodale interactive")
+        print("  Modélisation 3D prédictive")
+        print("   Optimisation des forages")
+        print("  Rapports et analyses")
+        print("\nAvantages de React vs Streamlit:")
         print("  • Interface moderne et responsive")
         print("  • Navigation fluide sans rechargement")
         print("  • Composants interactifs et animés")
         print("  • Performance optimisée")
         print("  • Déploiement facile")
-        print("\n⏹️  Appuyez sur Ctrl+C pour arrêter")
+        print("\n Appuyez sur Ctrl+C pour arrêter")
         
         # Ouvrir le navigateur
         try:
@@ -97,12 +97,12 @@ def main():
             while True:
                 time.sleep(1)
         except KeyboardInterrupt:
-            print("\n🛑 Arrêt de l'application...")
+            print("\nArrêt de l'application...")
             react_process.terminate()
-            print("✅ Application arrêtée")
+            print("Application arrêtée")
             
     except Exception as e:
-        print(f"❌ Erreur lors du démarrage: {e}")
+        print(f"Erreur lors du démarrage: {e}")
 
 if __name__ == "__main__":
     main()

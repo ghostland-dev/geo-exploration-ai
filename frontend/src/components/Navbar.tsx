@@ -116,7 +116,7 @@ const Navbar: React.FC = () => {
             sx={{ flexGrow: 1, fontWeight: 700, cursor: 'pointer' }}
             onClick={() => navigate('/')}
           >
-            🔬 Exploration Géologique IA
+            Exploration Géologique IA
           </Typography>
 
           {!isMobile && (
